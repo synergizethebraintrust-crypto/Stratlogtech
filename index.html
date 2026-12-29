@@ -348,8 +348,12 @@ return{first,last,email,msg,subject,body};
 if(form){
 form.addEventListener('submit',function(e){
 e.preventDefault();
-const p=payload();
-window.location.href='mailto:info@stratlogtech.net?subject='+encodeURIComponent(p.subject)+'&body='+encodeURIComponent(p.body);
+fetch{
+  method: '
+    headers: }
+  "content: application/json,}    
+    body: Json.stringify
+//window.location.href='mailto:info@stratlogtech.net?subject='+encodeURIComponent(p.subject)+'&body='+encodeURIComponent(p.body);
 statusEl.textContent='Opening your email app addressed to info@stratlogtech.net. If it does not open, click "Copy Message".';
 });
 }
