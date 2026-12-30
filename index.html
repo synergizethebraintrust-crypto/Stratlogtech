@@ -1,34 +1,3 @@
-I found both root causes:
-
-1. **Why "Contact Us" barely moved on the live site:** Inside Wix's deployed iframe, a `#contact` anchor tries to scroll inside the frame instead of jumping the outer Wix page. I'll switch it to open a clean **quick-contact box right under the button** (with one-tap Email, Call, and quick message fields) so it works immediately in both Preview and live deployment.
-2. **Why paragraphs spilled off the sides on mobile:** Wix Mobile Editor uses a narrow **320px** canvas, and the 2-column `CAGE` / `UEI` credentials box (`L56EQP8E9ZR3`) blew out the Hero grid width—dragging the paragraphs past the edges. I'll fix the grid constraints (`min-width: 0`), stack `CAGE`/`UEI` vertically on mobile, and tighten mobile paddings/type scale so nothing overflows even at `320px`.
-
-Created stratlogtech-home-embed.html
-Ran command: Start QA server (`python3 -m http.server 4175`)
-Invoked subagent
-
-Testing the updated homepage at **320px** (Wix Mobile Editor width), **390px** (phone), and **1280px** (desktop) to confirm zero text overflow and verify the new Contact Us drawer works cleanly.
-
-Edited stratlogtech-home-embed.html
-Viewed final_step_28.png:1-800
-Killed task Start QA server
-Ran command: Update preview artifact (`cp /home/antigravity/stratlogtech-home-page/stratlogtech-home-embed.html /home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/6902191e-26ab-4f72-abe2-8da5929efef9/stratlogtech_home_preview.html`)
-Viewed stratlogtech-home-embed.html:1-446
-
-Both issues are fixed and verified at **320px** (Wix Mobile Editor width), **390px** (phone), and **1280px** (desktop) with **zero horizontal overflow**:
-
-### What I Fixed
-1. **Contact Us button on the live site:** Replaced the `#contact` jump (which gets trapped inside Wix's iframe after publishing) with an instant **Quick Contact panel** that opens right underneath the **Contact Us** button—complete with one-tap **Email `info@stratlogtech.net`**, **Call `(563) 209-5708`**, and quick message fields (**Send via Email** / **Copy Message**).
-2. **Mobile text spilling off the sides:** Added strict `min-width: 0` and `overflow-wrap: break-word` across every grid/card, stacked **CAGE** and **UEI** vertically on mobile so `L56EQP8E9ZR3` never blows out the hero width, tightened mobile paddings to `16px`, and tuned heading sizes for narrow phones.
-
-*(Also fixed `L56EQP8E9ZR3` wrapping its last digit onto a second line on desktop.)*
-
----
-
-### Updated Ready-to-Copy Code
-Replace the code inside your Wix **Embed HTML** box with this updated copy, then click **Update** and **Publish**:
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -474,11 +443,3 @@ return{name:full,msg:msg,subject:('[StratLogTech Inquiry] '+full).trim(),body:'N
 </script>
 </body>
 </html>
-```
-
-### Quick Wix Mobile Editor Check
-After pasting and updating, switch to the **Mobile Editor** icon at the top of Wix:
-- Make sure the **Embed HTML box width** fills the full **320px** mobile column (left edge aligned to `0`, not wider than the column).
-- Set its **mobile height** to around **`~5550px`** (extra room for when the Quick Contact drawer opens).
-
-Updated preview artifact: [stratlogtech_home_preview.html](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/6902191e-26ab-4f72-abe2-8da5929efef9/stratlogtech_home_preview.html)
