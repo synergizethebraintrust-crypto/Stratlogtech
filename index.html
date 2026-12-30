@@ -1,3 +1,49 @@
+Viewed final_step_10.png:1-800
+Killed task Start homepage server
+Ran command: Copy preview artifact (`cp /home/antigravity/stratlogtech-home-page/stratlogtech-home-embed.html /home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/6902191e-26ab-4f72-abe2-8da5929efef9/stratlogtech_home_preview.html`)
+Created stratlogtech_home_preview.html.metadata.json
+
+Here are both the **Wix SEO Basics pack** and the **redesigned StratLogTech Home Page HTML**—built using your live skyline photo, Contracting Credentials (`CAGE: 9V3Q8`, `UEI: L56EQP8E9ZR3`), inline **Business Analysis** audio player (`19:49`), **Synergize the Braintrust** spotlight, and all 6 partner badges.
+
+---
+
+### 1. Home Page Wix SEO Basics Pack
+*(Your live homepage currently still uses an outdated meta description about workshops in Davenport and St. Louis, so replacing it in **Pages & Menu → Home → `...` → SEO Basics** will update how Google and social links show your site.)*
+
+- **Title Tag (Page Title):**
+  ```text
+  Strategic Logistic Technologies LLC | Logistics, AI & Media
+  ```
+- **Meta Description:**
+  ```text
+  StratLogTech is an SDVOSB & HUBZone firm in the Quad Cities integrating logistics, human-first AI, and digital media for DoD and commercial missions.
+  ```
+- **Social Share Title (Open Graph / LinkedIn / Facebook):**
+  ```text
+  StratLogTech — Integrating Logistics, Human-First AI & Digital Media
+  ```
+- **Social Share Description:**
+  ```text
+  Service-Disabled Veteran-Owned (SDVOSB) & HUBZone firm out of Davenport, Iowa supporting DoD, public sector, and commercial teams. CAGE: 9V3Q8 | UEI: L56EQP8E9ZR3.
+  ```
+- **Focus Keywords:**
+  ```text
+  Strategic Logistic Technologies, StratLogTech, SDVOSB, HUBZone, Quad Cities government contractor, DoD logistics, human-first AI, podcast studio setup, Davenport Iowa
+  ```
+
+---
+
+### 2. Redesigned Home Page Preview
+- **Interactive preview:** [stratlogtech_home_preview.html](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/6902191e-26ab-4f72-abe2-8da5929efef9/stratlogtech_home_preview.html)
+- **Workspace file:** [stratlogtech-home-embed.html](file:///home/antigravity/stratlogtech-home-page/stratlogtech-home-embed.html)
+- **What changed from your live homepage:** Hero text and offerings show **immediately** (no scroll animation hiding text on load), `CAGE`/`UEI`/SBA certs sit front-and-center in the hero, **Business Analysis** plays right inline with an audio player, and **Synergize the Braintrust** connects directly to your new show page.
+
+---
+
+### 3. Ready-to-Copy Home Page HTML
+Click **Copy** in the top-right corner of the code block below:
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,7 +60,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;padding:0;background:var(--slt-bg);color:var(--slt-ink);font-family:var(--slt-font-body);line-height:1.6;-webkit-font-smoothing:antialiased}
 .slt-page{width:100%;overflow-x:hidden;background:var(--slt-bg);color:var(--slt-ink)}
-.slt-container{overflow-wrap:break-word;width:100%;max-width:var(--slt-max);margin:0 auto;padding:0 24px}
+.slt-container{width:100%;max-width:var(--slt-max);margin:0 auto;padding:0 24px}
 .slt-page img{max-width:100%;display:block}
 :where(.slt-page a){color:inherit}
 .slt-eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--slt-red);margin-bottom:10px}
@@ -122,7 +168,8 @@ body{margin:0;padding:0;background:var(--slt-bg);color:var(--slt-ink);font-famil
         <p class="slt-hero-loc">Proudly operating out of Davenport, Iowa (Quad Cities) &middot; Serving DoD, public sector &amp; commercial teams.</p>
         <div class="slt-hero-actions">
           <a class="slt-btn slt-btn--white" href="https://www.stratlogtech.net/general-5" target="_top">View Capabilities</a>
-          </div>
+          <a class="slt-btn slt-btn--outline-light" href="#contact">Contact Us</a>
+        </div>
       </div>
 
       <aside class="slt-cred-card" aria-label="Federal Contracting Credentials">
@@ -347,12 +394,8 @@ return{first,last,email,msg,subject,body};
 if(form){
 form.addEventListener('submit',function(e){
 e.preventDefault();
-fetch{
-  method: '
-    headers: }
-  "content: application/json,}    
-    body: Json.stringify
-//window.location.href='mailto:info@stratlogtech.net?subject='+encodeURIComponent(p.subject)+'&body='+encodeURIComponent(p.body);
+const p=payload();
+window.location.href='mailto:info@stratlogtech.net?subject='+encodeURIComponent(p.subject)+'&body='+encodeURIComponent(p.body);
 statusEl.textContent='Opening your email app addressed to info@stratlogtech.net. If it does not open, click "Copy Message".';
 });
 }
@@ -372,3 +415,6 @@ statusEl.textContent='Please email info@stratlogtech.net directly.';
 </script>
 </body>
 </html>
+```
+
+*(Recommended embed height in Wix: **~2750px desktop / ~4400px mobile**. If you'd like a **script-free HTML/CSS-only version** for Wix or want me to build **Capabilities** or **Services** next, just say the word!)*
