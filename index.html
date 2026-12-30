@@ -1,47 +1,32 @@
-Viewed final_step_10.png:1-800
-Killed task Start homepage server
-Ran command: Copy preview artifact (`cp /home/antigravity/stratlogtech-home-page/stratlogtech-home-embed.html /home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/6902191e-26ab-4f72-abe2-8da5929efef9/stratlogtech_home_preview.html`)
-Created stratlogtech_home_preview.html.metadata.json
+I found both root causes:
 
-Here are both the **Wix SEO Basics pack** and the **redesigned StratLogTech Home Page HTML**—built using your live skyline photo, Contracting Credentials (`CAGE: 9V3Q8`, `UEI: L56EQP8E9ZR3`), inline **Business Analysis** audio player (`19:49`), **Synergize the Braintrust** spotlight, and all 6 partner badges.
+1. **Why "Contact Us" barely moved on the live site:** Inside Wix's deployed iframe, a `#contact` anchor tries to scroll inside the frame instead of jumping the outer Wix page. I'll switch it to open a clean **quick-contact box right under the button** (with one-tap Email, Call, and quick message fields) so it works immediately in both Preview and live deployment.
+2. **Why paragraphs spilled off the sides on mobile:** Wix Mobile Editor uses a narrow **320px** canvas, and the 2-column `CAGE` / `UEI` credentials box (`L56EQP8E9ZR3`) blew out the Hero grid width—dragging the paragraphs past the edges. I'll fix the grid constraints (`min-width: 0`), stack `CAGE`/`UEI` vertically on mobile, and tighten mobile paddings/type scale so nothing overflows even at `320px`.
 
----
+Created stratlogtech-home-embed.html
+Ran command: Start QA server (`python3 -m http.server 4175`)
+Invoked subagent
 
-### 1. Home Page Wix SEO Basics Pack
-*(Your live homepage currently still uses an outdated meta description about workshops in Davenport and St. Louis, so replacing it in **Pages & Menu → Home → `...` → SEO Basics** will update how Google and social links show your site.)*
+Testing the updated homepage at **320px** (Wix Mobile Editor width), **390px** (phone), and **1280px** (desktop) to confirm zero text overflow and verify the new Contact Us drawer works cleanly.
 
-- **Title Tag (Page Title):**
-  ```text
-  Strategic Logistic Technologies LLC | Logistics, AI & Media
-  ```
-- **Meta Description:**
-  ```text
-  StratLogTech is an SDVOSB & HUBZone firm in the Quad Cities integrating logistics, human-first AI, and digital media for DoD and commercial missions.
-  ```
-- **Social Share Title (Open Graph / LinkedIn / Facebook):**
-  ```text
-  StratLogTech — Integrating Logistics, Human-First AI & Digital Media
-  ```
-- **Social Share Description:**
-  ```text
-  Service-Disabled Veteran-Owned (SDVOSB) & HUBZone firm out of Davenport, Iowa supporting DoD, public sector, and commercial teams. CAGE: 9V3Q8 | UEI: L56EQP8E9ZR3.
-  ```
-- **Focus Keywords:**
-  ```text
-  Strategic Logistic Technologies, StratLogTech, SDVOSB, HUBZone, Quad Cities government contractor, DoD logistics, human-first AI, podcast studio setup, Davenport Iowa
-  ```
+Edited stratlogtech-home-embed.html
+Viewed final_step_28.png:1-800
+Killed task Start QA server
+Ran command: Update preview artifact (`cp /home/antigravity/stratlogtech-home-page/stratlogtech-home-embed.html /home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/6902191e-26ab-4f72-abe2-8da5929efef9/stratlogtech_home_preview.html`)
+Viewed stratlogtech-home-embed.html:1-446
+
+Both issues are fixed and verified at **320px** (Wix Mobile Editor width), **390px** (phone), and **1280px** (desktop) with **zero horizontal overflow**:
+
+### What I Fixed
+1. **Contact Us button on the live site:** Replaced the `#contact` jump (which gets trapped inside Wix's iframe after publishing) with an instant **Quick Contact panel** that opens right underneath the **Contact Us** button—complete with one-tap **Email `info@stratlogtech.net`**, **Call `(563) 209-5708`**, and quick message fields (**Send via Email** / **Copy Message**).
+2. **Mobile text spilling off the sides:** Added strict `min-width: 0` and `overflow-wrap: break-word` across every grid/card, stacked **CAGE** and **UEI** vertically on mobile so `L56EQP8E9ZR3` never blows out the hero width, tightened mobile paddings to `16px`, and tuned heading sizes for narrow phones.
+
+*(Also fixed `L56EQP8E9ZR3` wrapping its last digit onto a second line on desktop.)*
 
 ---
 
-### 2. Redesigned Home Page Preview
-- **Interactive preview:** [stratlogtech_home_preview.html](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/6902191e-26ab-4f72-abe2-8da5929efef9/stratlogtech_home_preview.html)
-- **Workspace file:** [stratlogtech-home-embed.html](file:///home/antigravity/stratlogtech-home-page/stratlogtech-home-embed.html)
-- **What changed from your live homepage:** Hero text and offerings show **immediately** (no scroll animation hiding text on load), `CAGE`/`UEI`/SBA certs sit front-and-center in the hero, **Business Analysis** plays right inline with an audio player, and **Synergize the Braintrust** connects directly to your new show page.
-
----
-
-### 3. Ready-to-Copy Home Page HTML
-Click **Copy** in the top-right corner of the code block below:
+### Updated Ready-to-Copy Code
+Replace the code inside your Wix **Embed HTML** box with this updated copy, then click **Update** and **Publish**:
 
 ```html
 <!DOCTYPE html>
@@ -57,97 +42,108 @@ Click **Copy** in the top-right corner of the code block below:
 <style>
 :root{--slt-navy:#1A2B6D;--slt-navy-dark:#0D1637;--slt-navy-soft:#243885;--slt-red:#D41317;--slt-ink:#141824;--slt-muted:#525968;--slt-subtle:#6E7687;--slt-bg:#FFFFFF;--slt-surface:#F6F7FA;--slt-surface-alt:#EFF2F8;--slt-border:#DDE2EC;--slt-font-display:'Spinnaker','Segoe UI',sans-serif;--slt-font-body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--slt-max:1140px;--slt-radius:6px}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;padding:0;background:var(--slt-bg);color:var(--slt-ink);font-family:var(--slt-font-body);line-height:1.6;-webkit-font-smoothing:antialiased}
-.slt-page{width:100%;overflow-x:hidden;background:var(--slt-bg);color:var(--slt-ink)}
+html,body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:hidden;background:var(--slt-bg);color:var(--slt-ink);font-family:var(--slt-font-body);line-height:1.6;-webkit-font-smoothing:antialiased}
+.slt-page{width:100%;max-width:100%;overflow-x:hidden;background:var(--slt-bg);color:var(--slt-ink)}
 .slt-container{width:100%;max-width:var(--slt-max);margin:0 auto;padding:0 24px}
-.slt-page img{max-width:100%;display:block}
+.slt-page img{max-width:100%;height:auto;display:block}
 :where(.slt-page a){color:inherit}
+.slt-hero-grid>*,.slt-cred-grid>*,.slt-cards>*,.slt-briefing-box>*,.slt-podcast-grid>*,.slt-contact-grid>*,.slt-form-row>*,.slt-section-top>*{min-width:0;max-width:100%}
+.slt-page h1,.slt-page h2,.slt-page h3,.slt-page p,.slt-page a,.slt-page div,.slt-page span{overflow-wrap:break-word;word-wrap:break-word}
 .slt-eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--slt-red);margin-bottom:10px}
 .slt-eyebrow--light{color:rgba(255,255,255,0.8)}
-.slt-h2{font-family:var(--slt-font-display);font-size:clamp(28px,3.6vw,40px);font-weight:400;line-height:1.18;letter-spacing:-0.01em;color:var(--slt-navy);margin:0 0 14px}
+.slt-h2{font-family:var(--slt-font-display);font-size:clamp(24px,4vw,40px);font-weight:400;line-height:1.18;letter-spacing:-0.01em;color:var(--slt-navy);margin:0 0 14px}
 .slt-h2--light{color:#FFFFFF}
-.slt-lead{font-size:16.5px;color:var(--slt-muted);margin:0;line-height:1.65;max-width:700px}
+.slt-lead{font-size:16px;color:var(--slt-muted);margin:0;line-height:1.65;max-width:700px}
 .slt-lead--light{color:rgba(255,255,255,0.86)}
-.slt-hero{position:relative;padding:76px 0;color:#FFFFFF;background-color:var(--slt-navy-dark);background-image:linear-gradient(105deg,rgba(13,22,55,0.92) 0%,rgba(26,43,109,0.82) 55%,rgba(13,22,55,0.72) 100%),url('https://static.wixstatic.com/media/ea71bb_370144e721bc43c289bfb35fed3376d1~mv2_d_4500_2124_s_2.jpg/v1/fill/w_980,h_534,al_b,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/ea71bb_370144e721bc43c289bfb35fed3376d1~mv2_d_4500_2124_s_2.jpg');background-size:cover;background-position:center;border-bottom:4px solid var(--slt-red)}
-.slt-hero-grid{display:grid;grid-template-columns:1.25fr 0.75fr;gap:48px;align-items:center}
-.slt-kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#FFD0D1;margin-bottom:14px}
-.slt-h1{font-family:var(--slt-font-display);font-size:clamp(34px,4.5vw,52px);font-weight:400;line-height:1.1;letter-spacing:-0.015em;color:#FFFFFF;margin:0 0 18px}
-.slt-hero-copy{font-size:16.5px;line-height:1.68;color:rgba(255,255,255,0.9);margin:0 0 14px;max-width:600px}
-.slt-hero-loc{font-size:13.5px;color:rgba(255,255,255,0.78);margin:16px 0 28px}
+.slt-hero{position:relative;padding:68px 0;color:#FFFFFF;background-color:var(--slt-navy-dark);background-image:linear-gradient(105deg,rgba(13,22,55,0.92) 0%,rgba(26,43,109,0.82) 55%,rgba(13,22,55,0.72) 100%),url('https://static.wixstatic.com/media/ea71bb_370144e721bc43c289bfb35fed3376d1~mv2_d_4500_2124_s_2.jpg/v1/fill/w_980,h_534,al_b,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/ea71bb_370144e721bc43c289bfb35fed3376d1~mv2_d_4500_2124_s_2.jpg');background-size:cover;background-position:center;border-bottom:4px solid var(--slt-red)}
+.slt-hero-grid{display:grid;grid-template-columns:1.25fr 0.75fr;gap:44px;align-items:center}
+.slt-kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#FFD0D1;margin-bottom:14px}
+.slt-h1{font-family:var(--slt-font-display);font-size:clamp(28px,5vw,52px);font-weight:400;line-height:1.12;letter-spacing:-0.015em;color:#FFFFFF;margin:0 0 18px}
+.slt-hero-copy{font-size:16px;line-height:1.68;color:rgba(255,255,255,0.92);margin:0 0 14px;max-width:600px}
+.slt-hero-loc{font-size:13.5px;color:rgba(255,255,255,0.8);margin:16px 0 26px}
 .slt-hero-actions{display:flex;flex-wrap:wrap;gap:12px}
-.slt-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;font-family:var(--slt-font-body);font-size:14px;font-weight:600;border-radius:var(--slt-radius);text-decoration:none;cursor:pointer;transition:transform 0.18s ease,background-color 0.18s ease,border-color 0.18s ease;border:1px solid transparent}
+.slt-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;font-family:var(--slt-font-body);font-size:14px;font-weight:600;border-radius:var(--slt-radius);text-decoration:none;cursor:pointer;transition:transform 0.18s ease,background-color 0.18s ease,border-color 0.18s ease;border:1px solid transparent;max-width:100%;text-align:center}
 .slt-btn:hover{transform:translateY(-1px)}
 .slt-btn--white{background:#FFFFFF;color:var(--slt-navy)}
 .slt-btn--white:hover{background:#EDF1FA}
-.slt-btn--outline-light{background:transparent;color:#FFFFFF;border-color:rgba(255,255,255,0.6)}
-.slt-btn--outline-light:hover{border-color:#FFFFFF;background:rgba(255,255,255,0.1)}
+.slt-btn--outline-light{background:transparent;color:#FFFFFF;border-color:rgba(255,255,255,0.7)}
+.slt-btn--outline-light:hover{border-color:#FFFFFF;background:rgba(255,255,255,0.12)}
 .slt-btn--navy{background:var(--slt-navy);color:#FFFFFF}
 .slt-btn--navy:hover{background:var(--slt-navy-soft)}
 .slt-btn--outline-navy{background:#FFFFFF;color:var(--slt-navy);border-color:var(--slt-navy)}
 .slt-btn--outline-navy:hover{background:var(--slt-surface)}
-.slt-cred-card{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:10px;padding:28px}
+.slt-quick-contact{display:none;margin-top:20px;background:rgba(13,22,55,0.94);border:1px solid rgba(255,255,255,0.3);border-radius:10px;padding:22px;max-width:560px;width:100%}
+.slt-quick-contact.is-open{display:block;animation:sltFadeIn 0.2s ease}
+@keyframes sltFadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.slt-qc-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.slt-qc-head h2{font-family:var(--slt-font-display);font-size:19px;font-weight:400;color:#FFFFFF;margin:0}
+.slt-qc-close{appearance:none;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,0.35);border-radius:4px;font-size:13px;padding:4px 10px;cursor:pointer}
+.slt-qc-close:hover{background:rgba(255,255,255,0.12)}
+.slt-qc-links{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.slt-qc-links a{font-size:13px;font-weight:600;color:#FFFFFF;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.28);padding:8px 12px;border-radius:4px;text-decoration:none}
+.slt-qc-links a:hover{background:rgba(255,255,255,0.24)}
+.slt-cred-card{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:10px;padding:24px;width:100%}
 .slt-cred-title{font-family:var(--slt-font-display);font-size:19px;font-weight:400;color:#FFFFFF;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.2)}
-.slt-cred-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
-.slt-cred-label{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.7);margin:0 0 4px}
-.slt-cred-val{font-family:var(--slt-font-display);font-size:20px;color:#FFFFFF;margin:0;letter-spacing:0.02em}
+.slt-cred-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:16px;margin-bottom:20px}
+.slt-cred-label{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.72);margin:0 0 4px}
+.slt-cred-val{font-family:var(--slt-font-display);font-size:clamp(16px,1.8vw,19px);color:#FFFFFF;margin:0;letter-spacing:0.02em;white-space:nowrap}
 .slt-cert-list{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.2)}
 .slt-cert-tag{font-size:12px;font-weight:600;color:#FFFFFF;background:rgba(13,22,55,0.55);border:1px solid rgba(255,255,255,0.22);padding:5px 10px;border-radius:4px}
-.slt-offerings{padding:72px 0;background:var(--slt-surface);border-bottom:1px solid var(--slt-border)}
-.slt-section-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:36px}
+.slt-offerings{padding:68px 0;background:var(--slt-surface);border-bottom:1px solid var(--slt-border)}
+.slt-section-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:32px}
 .slt-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.slt-card{background:#FFFFFF;border:1px solid var(--slt-border);border-radius:8px;padding:30px 26px;display:flex;flex-direction:column;transition:transform 0.2s ease,box-shadow 0.2s ease,border-color 0.2s ease}
+.slt-card{background:#FFFFFF;border:1px solid var(--slt-border);border-radius:8px;padding:28px 24px;display:flex;flex-direction:column;transition:transform 0.2s ease,box-shadow 0.2s ease,border-color 0.2s ease}
 .slt-card:hover{transform:translateY(-3px);border-color:#B7C2D9;box-shadow:0 12px 28px rgba(26,43,109,0.08)}
-.slt-card-icon{width:44px;height:44px;border-radius:8px;background:var(--slt-surface-alt);color:var(--slt-navy);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.slt-card-icon{width:44px;height:44px;border-radius:8px;background:var(--slt-surface-alt);color:var(--slt-navy);display:flex;align-items:center;justify-content:center;margin-bottom:18px;flex-shrink:0}
 .slt-card-kicker{font-size:11.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--slt-red);margin-bottom:6px}
 .slt-card h3{font-family:var(--slt-font-display);font-size:22px;font-weight:400;color:var(--slt-navy);margin:0 0 12px;line-height:1.25}
 .slt-card p{font-size:14.5px;color:var(--slt-muted);margin:0 0 20px;line-height:1.62;flex:1}
 .slt-card-link{font-size:13.5px;font-weight:600;color:var(--slt-navy);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .slt-card-link:hover{text-decoration:underline;text-underline-offset:3px}
-.slt-briefing{padding:56px 0;background:var(--slt-bg);border-bottom:1px solid var(--slt-border)}
-.slt-briefing-box{background:var(--slt-surface);border:1px solid var(--slt-border);border-radius:10px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
-.slt-briefing-box h2{font-family:var(--slt-font-display);font-size:28px;font-weight:400;color:var(--slt-navy);margin:0 0 10px}
+.slt-briefing{padding:52px 0;background:var(--slt-bg);border-bottom:1px solid var(--slt-border)}
+.slt-briefing-box{background:var(--slt-surface);border:1px solid var(--slt-border);border-radius:10px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.slt-briefing-box h2{font-family:var(--slt-font-display);font-size:clamp(22px,3vw,28px);font-weight:400;color:var(--slt-navy);margin:0 0 10px}
 .slt-briefing-box p{font-size:14.5px;color:var(--slt-muted);margin:0}
-.slt-audio-wrap{display:flex;flex-direction:column;gap:12px}
-.slt-audio-wrap audio{width:100%;height:44px;border-radius:6px}
+.slt-audio-wrap{display:flex;flex-direction:column;gap:12px;width:100%;min-width:0}
+.slt-audio-wrap audio{width:100%;max-width:100%;min-width:0;height:44px;border-radius:6px}
 .slt-audio-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;color:var(--slt-subtle)}
 .slt-audio-meta a{color:var(--slt-navy);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.slt-podcast{padding:64px 0;background:var(--slt-surface);border-bottom:1px solid var(--slt-border)}
-.slt-podcast-grid{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:#FFFFFF;border:1px solid var(--slt-border);border-radius:10px;padding:30px 32px}
-.slt-podcast-emblem{width:104px;height:104px;border-radius:50%;object-fit:cover;border:2px solid var(--slt-border);box-shadow:0 8px 20px rgba(13,22,55,0.12)}
-.slt-podcast-info h2{font-family:var(--slt-font-display);font-size:26px;font-weight:400;color:var(--slt-navy);margin:0 0 8px}
+.slt-podcast{padding:60px 0;background:var(--slt-surface);border-bottom:1px solid var(--slt-border)}
+.slt-podcast-grid{display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;background:#FFFFFF;border:1px solid var(--slt-border);border-radius:10px;padding:28px 30px}
+.slt-podcast-emblem{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--slt-border);box-shadow:0 8px 20px rgba(13,22,55,0.12);flex-shrink:0}
+.slt-podcast-info h2{font-family:var(--slt-font-display);font-size:clamp(22px,3vw,26px);font-weight:400;color:var(--slt-navy);margin:0 0 8px}
 .slt-podcast-info p{font-size:14.5px;color:var(--slt-muted);margin:0 0 12px;max-width:560px}
-.slt-podcast-links{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;font-weight:600}
+.slt-podcast-links{display:flex;flex-wrap:wrap;gap:12px 16px;font-size:13px;font-weight:600}
 .slt-podcast-links a{color:var(--slt-navy);text-decoration:underline;text-underline-offset:3px}
-.slt-partners{padding:52px 0;background:var(--slt-bg);border-bottom:1px solid var(--slt-border)}
-.slt-partners-head{text-align:center;margin-bottom:28px}
-.slt-partners-head h2{font-family:var(--slt-font-display);font-size:22px;font-weight:400;color:var(--slt-navy);margin:0}
-.slt-logo-row{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;align-items:center}
-.slt-logo-tile{display:flex;align-items:center;justify-content:center;padding:12px;height:96px;border:1px solid var(--slt-border);border-radius:6px;background:#FFFFFF;transition:border-color 0.16s ease,box-shadow 0.16s ease}
+.slt-partners{padding:48px 0;background:var(--slt-bg);border-bottom:1px solid var(--slt-border)}
+.slt-partners-head{text-align:center;margin-bottom:24px}
+.slt-partners-head h2{font-family:var(--slt-font-display);font-size:21px;font-weight:400;color:var(--slt-navy);margin:0}
+.slt-logo-row{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;align-items:center}
+.slt-logo-tile{display:flex;align-items:center;justify-content:center;padding:12px;height:92px;border:1px solid var(--slt-border);border-radius:6px;background:#FFFFFF;transition:border-color 0.16s ease,box-shadow 0.16s ease;min-width:0}
 .slt-logo-tile:hover{border-color:#B7C2D9;box-shadow:0 6px 16px rgba(13,22,55,0.06)}
-.slt-logo-tile img{max-height:70px;width:auto;object-fit:contain}
-.slt-contact{padding:72px 0 60px;background:var(--slt-navy);color:#FFFFFF}
-.slt-contact-grid{display:grid;grid-template-columns:0.95fr 1.05fr;gap:48px;align-items:start}
+.slt-logo-tile img{max-height:66px;max-width:100%;width:auto;object-fit:contain}
+.slt-contact{padding:68px 0 56px;background:var(--slt-navy);color:#FFFFFF}
+.slt-contact-grid{display:grid;grid-template-columns:0.95fr 1.05fr;gap:44px;align-items:start}
 .slt-contact-details{margin-top:24px;display:flex;flex-direction:column;gap:10px;font-size:14.5px;color:rgba(255,255,255,0.88)}
 .slt-contact-details a{color:#FFFFFF;text-decoration:underline;text-underline-offset:3px}
-.slt-quick-links{margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.2);display:flex;flex-wrap:wrap;gap:10px 18px;font-size:13.5px}
+.slt-quick-links{margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.2);display:flex;flex-wrap:wrap;gap:10px 16px;font-size:13.5px}
 .slt-quick-links a{color:rgba(255,255,255,0.85);text-decoration:none}
 .slt-quick-links a:hover{color:#FFFFFF;text-decoration:underline;text-underline-offset:3px}
-.slt-form{display:flex;flex-direction:column;gap:18px}
-.slt-form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.slt-field{display:flex;flex-direction:column;gap:6px}
-.slt-field label{font-size:13px;font-weight:500;color:rgba(255,255,255,0.9)}
-.slt-field input,.slt-field textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,0.55);color:#FFFFFF;font-family:var(--slt-font-body);font-size:15px;padding:10px 2px;border-radius:0;outline:none;transition:border-color 0.18s ease}
+.slt-form{display:flex;flex-direction:column;gap:16px;width:100%}
+.slt-form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.slt-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.slt-field label{font-size:13px;font-weight:500;color:rgba(255,255,255,0.92)}
+.slt-field input,.slt-field textarea{width:100%;max-width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,0.55);color:#FFFFFF;font-family:var(--slt-font-body);font-size:15px;padding:9px 2px;border-radius:0;outline:none;transition:border-color 0.18s ease}
 .slt-field input:focus,.slt-field textarea:focus{border-bottom-color:#FFFFFF}
-.slt-field input::placeholder,.slt-field textarea::placeholder{color:rgba(255,255,255,0.48)}
+.slt-field input::placeholder,.slt-field textarea::placeholder{color:rgba(255,255,255,0.5)}
 .slt-form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-top:6px}
-.slt-submit-btn{appearance:none;background:#FFFFFF;color:var(--slt-navy);border:1px solid #FFFFFF;font-family:var(--slt-font-body);font-size:14px;font-weight:700;padding:12px 28px;border-radius:4px;cursor:pointer;transition:background-color 0.18s ease}
+.slt-submit-btn{appearance:none;background:#FFFFFF;color:var(--slt-navy);border:1px solid #FFFFFF;font-family:var(--slt-font-body);font-size:14px;font-weight:700;padding:12px 24px;border-radius:4px;cursor:pointer;transition:background-color 0.18s ease}
 .slt-submit-btn:hover{background:#EDF1FA}
-.slt-copy-btn{appearance:none;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,0.45);font-family:var(--slt-font-body);font-size:13px;font-weight:600;padding:11px 18px;border-radius:4px;cursor:pointer;transition:border-color 0.18s ease,background-color 0.18s ease}
-.slt-copy-btn:hover{border-color:#FFFFFF;background:rgba(255,255,255,0.1)}
-.slt-form-status{font-size:13.5px;color:#D8E8FF;min-height:20px;margin:0}
+.slt-copy-btn{appearance:none;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,0.5);font-family:var(--slt-font-body);font-size:13px;font-weight:600;padding:11px 16px;border-radius:4px;cursor:pointer;transition:border-color 0.18s ease,background-color 0.18s ease}
+.slt-copy-btn:hover{border-color:#FFFFFF;background:rgba(255,255,255,0.12)}
+.slt-form-status{font-size:13px;color:#D8E8FF;min-height:18px;margin:0}
 @media (max-width:960px){.slt-hero-grid,.slt-briefing-box,.slt-contact-grid{grid-template-columns:1fr}.slt-cards{grid-template-columns:1fr}.slt-podcast-grid{grid-template-columns:auto 1fr}.slt-podcast-cta{grid-column:1 / -1}.slt-logo-row{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:640px){.slt-container{padding:0 18px}.slt-hero{padding:48px 0}.slt-offerings,.slt-podcast,.slt-contact{padding:48px 0}.slt-briefing-box,.slt-podcast-grid{grid-template-columns:1fr;padding:24px}.slt-logo-row{grid-template-columns:repeat(2,1fr)}.slt-form-row{grid-template-columns:1fr}}
+@media (max-width:640px){.slt-container{padding:0 16px}.slt-hero{padding:36px 0 40px}.slt-offerings,.slt-briefing,.slt-podcast,.slt-partners,.slt-contact{padding:40px 0}.slt-cred-card,.slt-card,.slt-briefing-box,.slt-podcast-grid,.slt-quick-contact{padding:20px}.slt-cred-grid{grid-template-columns:1fr;gap:12px}.slt-podcast-grid{grid-template-columns:1fr;gap:18px}.slt-logo-row{grid-template-columns:repeat(2,1fr);gap:12px}.slt-form-row{grid-template-columns:1fr}.slt-hero-actions .slt-btn{flex:1 1 auto}.slt-hero-copy,.slt-lead{font-size:15px}}
 </style>
 </head>
 <body>
@@ -168,7 +164,39 @@ body{margin:0;padding:0;background:var(--slt-bg);color:var(--slt-ink);font-famil
         <p class="slt-hero-loc">Proudly operating out of Davenport, Iowa (Quad Cities) &middot; Serving DoD, public sector &amp; commercial teams.</p>
         <div class="slt-hero-actions">
           <a class="slt-btn slt-btn--white" href="https://www.stratlogtech.net/general-5" target="_top">View Capabilities</a>
-          <a class="slt-btn slt-btn--outline-light" href="#contact">Contact Us</a>
+          <button type="button" class="slt-btn slt-btn--outline-light" id="slt-open-contact" aria-expanded="false" aria-controls="slt-quick-contact">Contact Us</button>
+        </div>
+
+        <div class="slt-quick-contact" id="slt-quick-contact" role="region" aria-label="Quick Contact">
+          <div class="slt-qc-head">
+            <h2>Contact StratLogTech</h2>
+            <button type="button" class="slt-qc-close" id="slt-close-contact" aria-label="Close contact panel">Close &times;</button>
+          </div>
+          <div class="slt-qc-links">
+            <a href="mailto:info@stratlogtech.net?subject=StratLogTech%20Inquiry">Email info@stratlogtech.net</a>
+            <a href="tel:5632095708">Call (563) 209-5708</a>
+          </div>
+          <form class="slt-form" id="slt-quick-form">
+            <div class="slt-form-row">
+              <div class="slt-field">
+                <label for="slt-q-name">Your Name *</label>
+                <input id="slt-q-name" type="text" required placeholder="Jane Doe" />
+              </div>
+              <div class="slt-field">
+                <label for="slt-q-email">Email *</label>
+                <input id="slt-q-email" type="email" required placeholder="you@organization.com" />
+              </div>
+            </div>
+            <div class="slt-field">
+              <label for="slt-q-msg">Message *</label>
+              <textarea id="slt-q-msg" rows="2" required placeholder="How can we support your mission?"></textarea>
+            </div>
+            <div class="slt-form-actions">
+              <button type="submit" class="slt-submit-btn">Send via Email</button>
+              <button type="button" class="slt-copy-btn" id="slt-q-copy">Copy Message</button>
+            </div>
+            <p class="slt-form-status" id="slt-q-status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
 
@@ -278,8 +306,8 @@ body{margin:0;padding:0;background:var(--slt-bg);color:var(--slt-ink);font-famil
         class="slt-podcast-emblem"
         src="https://static.wixstatic.com/media/d59dea_2a2686bb91b64a51813d81886297a437~mv2.jpg/v1/fill/w_664,h_664,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/20260101_183444948_iOS.jpg"
         alt="Synergize the Braintrust emblem"
-        width="104"
-        height="104"
+        width="96"
+        height="96"
       />
       <div class="slt-podcast-info">
         <span class="slt-eyebrow">Featured Series</span>
@@ -379,42 +407,78 @@ body{margin:0;padding:0;background:var(--slt-bg);color:var(--slt-ink);font-famil
 </main>
 <script>
 (function(){
-const form=document.getElementById('slt-contact-form');
-const copyBtn=document.getElementById('slt-copy-btn');
-const statusEl=document.getElementById('slt-status');
-function payload(){
-const first=(document.getElementById('slt-first').value||'').trim();
-const last=(document.getElementById('slt-last').value||'').trim();
-const email=(document.getElementById('slt-email').value||'').trim();
-const msg=(document.getElementById('slt-msg').value||'').trim();
-const subject=`[StratLogTech Inquiry] ${first} ${last}`.trim();
-const body=`Name: ${first} ${last}\nEmail: ${email}\n\nMessage:\n${msg}`;
-return{first,last,email,msg,subject,body};
+var openBtn=document.getElementById('slt-open-contact');
+var closeBtn=document.getElementById('slt-close-contact');
+var drawer=document.getElementById('slt-quick-contact');
+if(openBtn&&drawer){
+openBtn.addEventListener('click',function(){
+var isOpen=drawer.classList.toggle('is-open');
+openBtn.setAttribute('aria-expanded',String(isOpen));
+if(isOpen){
+var firstInput=document.getElementById('slt-q-name');
+if(firstInput){setTimeout(function(){firstInput.focus();},60);}
 }
+});
+}
+if(closeBtn&&drawer&&openBtn){
+closeBtn.addEventListener('click',function(){
+drawer.classList.remove('is-open');
+openBtn.setAttribute('aria-expanded','false');
+openBtn.focus();
+});
+}
+function wireForm(formId,copyId,statusId,getData){
+var form=document.getElementById(formId);
+var copyBtn=document.getElementById(copyId);
+var statusEl=document.getElementById(statusId);
 if(form){
 form.addEventListener('submit',function(e){
 e.preventDefault();
-const p=payload();
+var p=getData();
 window.location.href='mailto:info@stratlogtech.net?subject='+encodeURIComponent(p.subject)+'&body='+encodeURIComponent(p.body);
-statusEl.textContent='Opening your email app addressed to info@stratlogtech.net. If it does not open, click "Copy Message".';
+if(statusEl){statusEl.textContent='Opening your email app addressed to info@stratlogtech.net. If it does not open, click "Copy Message".';}
 });
 }
 if(copyBtn){
-copyBtn.addEventListener('click',async function(){
-const p=payload();
-if(!p.first&&!p.msg){statusEl.textContent='Enter your name and message first, then copy.';return;}
-try{
-await navigator.clipboard.writeText(`To: info@stratlogtech.net\nSubject: ${p.subject}\n\n${p.body}`);
-statusEl.textContent='Message copied! Paste it into any email to info@stratlogtech.net.';
-}catch(err){
-statusEl.textContent='Please email info@stratlogtech.net directly.';
+copyBtn.addEventListener('click',function(){
+var p=getData();
+if(!p.name&&!p.msg){if(statusEl){statusEl.textContent='Enter your name and message first, then copy.';}return;}
+var text='To: info@stratlogtech.net\nSubject: '+p.subject+'\n\n'+p.body;
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(function(){
+if(statusEl){statusEl.textContent='Message copied! Paste it into any email to info@stratlogtech.net.';}
+}).catch(function(){
+if(statusEl){statusEl.textContent='Please email info@stratlogtech.net directly.';}
+});
+}else{
+if(statusEl){statusEl.textContent='Please email info@stratlogtech.net directly.';}
 }
 });
 }
+}
+wireForm('slt-quick-form','slt-q-copy','slt-q-status',function(){
+var name=(document.getElementById('slt-q-name').value||'').trim();
+var email=(document.getElementById('slt-q-email').value||'').trim();
+var msg=(document.getElementById('slt-q-msg').value||'').trim();
+return{name:name,msg:msg,subject:('[StratLogTech Inquiry] '+name).trim(),body:'Name: '+name+'\nEmail: '+email+'\n\nMessage:\n'+msg};
+});
+wireForm('slt-contact-form','slt-copy-btn','slt-status',function(){
+var first=(document.getElementById('slt-first').value||'').trim();
+var last=(document.getElementById('slt-last').value||'').trim();
+var email=(document.getElementById('slt-email').value||'').trim();
+var msg=(document.getElementById('slt-msg').value||'').trim();
+var full=(first+' '+last).trim();
+return{name:full,msg:msg,subject:('[StratLogTech Inquiry] '+full).trim(),body:'Name: '+full+'\nEmail: '+email+'\n\nMessage:\n'+msg};
+});
 })();
 </script>
 </body>
 </html>
 ```
 
-*(Recommended embed height in Wix: **~2750px desktop / ~4400px mobile**. If you'd like a **script-free HTML/CSS-only version** for Wix or want me to build **Capabilities** or **Services** next, just say the word!)*
+### Quick Wix Mobile Editor Check
+After pasting and updating, switch to the **Mobile Editor** icon at the top of Wix:
+- Make sure the **Embed HTML box width** fills the full **320px** mobile column (left edge aligned to `0`, not wider than the column).
+- Set its **mobile height** to around **`~5550px`** (extra room for when the Quick Contact drawer opens).
+
+Updated preview artifact: [stratlogtech_home_preview.html](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/6902191e-26ab-4f72-abe2-8da5929efef9/stratlogtech_home_preview.html)
